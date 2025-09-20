@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ours</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Lock Screen -->
+  <div class="lockscreen" id="lockscreen" aria-modal="true" role="dialog">
+    <div class="lock-card">
+      <h1>Halo Dekkkk</h1>
+      <p>Jawab pertanyaan ini dulu sebelum masuk:</p>
+      <p><strong>Siapa nama couo kamu</strong></p>
+      <input type="text" id="answer" class="input" placeholder="Tulis jawabannya di sini..." />
+      <button class="btn" id="btnUnlock">Masuk ke Ours 🎉</button>
+      <div class="msg" id="msg" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- App -->
+  <div class="app hidden" id="app">
+    <header class="topbar">
+      <div class="brand">Ours</div>
+      <div class="header-actions">
+        <button class="chip" id="btnCustomBg">Custom Background</button>
+        <button class="chip" id="btnResetBg">Reset BG</button>
+      </div>
+    </header>
+
+    <!-- Dekor -->
+    <div class="kuromi-decor" aria-hidden="true">
+      <span class="heart"></span><span class="star"></span><span class="heart"></span>
+      <span class="spark"></span><span class="star"></span><span class="heart"></span>
+    </div>
+
+    <!-- Menu + Kuromi -->
+    <section class="card btn-card" id="mainMenu">
+      <div class="menu-content">
+        <div class="text-part">
+          <h2>Hai, sayang! ✨</h2>
+          <p>Pilih menu dibawah</p>
+          <div class="btn-stack">
+            <button class="menu-btn" onclick="setSection('photos')">📸 Foto-Foto</button>
+            <button class="menu-btn" onclick="setSection('music')">🎶 Lagu</button>
+          </div>
+        </div>
+        <img src="assets/bg/kuromi.gif" alt="Kuromi" class="kuromi-gif" />
+      </div>
+    </section>
+
+    <!-- Photos -->
+    <section id="photos" class="card swap hidden">
+      <h3>Foto 📷</h3>
+      <div id="photoGrid" class="grid">
+        <img src="assets/photos/01.jpg" alt="foto1" />
+        <img src="assets/photos/02.jpg" alt="foto2" />
+        <img src="assets/photos/03.jpg" alt="foto3" />
+      </div>
+      <button class="back-btn" onclick="backToMenu()">⬅ Kembali</button>
+    </section>
+
+    <!-- Music -->
+    <section id="music" class="card swap hidden">
+      <h3>FavSong Hehe 🎵</h3>
+      <audio id="audioPlayer" controls></audio>
+      <div class="music-actions">
+        <button class="chip" id="btnAddSongs">Tambah Lagu</button>
+      </div>
+      <ul id="musicList" class="list"></ul>
+      <button class="back-btn" onclick="backToMenu()">⬅ Kembali</button>
+    </section>
+
+    <!-- Socials (tampil hanya di menu) -->
+    <section id="socials" class="card">
+      <h3>Sosmed🌐</h3>
+      <div class="social-grid">
+        <div class="person">
+          <strong>Vivi</strong>
+          <a href="https://www.tiktok.com/@giscabilek?_t=ZS-8ztLQ6l2uOu&_r=1" target="_blank" rel="noreferrer">Tiktok</a>
+          <a href="https://www.instagram.com/whosshizu_?igsh=MXdncnNpc2s5eDBuZg==" target="_blank" rel="noreferrer">Instagram</a>
+        </div>
+        <div class="person">
+          <strong>Fajar</strong>
+          <a href="https://www.tiktok.com/@tsuii.xd?_t=ZS-8ztLWAQrcLl&_r=1" target="_blank" rel="noreferrer">Tiktok</a>
+          <a href="https://www.instagram.com/kutukupret567?igsh=MXZsdGg3ZGpzeXBlOA==" target="_blank" rel="noreferrer">Instagram</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">© 2025 — Maaf Kalo Jelek Baru Ini</footer>
+  </div>
+
+  <!-- Strip GIF bawah (loop kanan->kiri) -->
+  <div class="baku-strip" aria-hidden="true">
+    <div class="baku-layer"></div>
+    <div class="baku-layer"></div>
+  </div>
+
+  <!-- Lightbox Foto -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-hidden="true">
+    <button id="closeLightbox" class="lightbox-close" aria-label="Tutup">×</button>
+    <img id="lightboxImg" alt="preview" />
+  </div>
+
+  <!-- Modal Custom BG -->
+  <div id="bgModal" class="modal hidden" role="dialog" aria-hidden="true">
+    <div class="modal-card">
+      <h3>Custom Background</h3>
+      <div class="bg-actions">
+        <button class="chip" id="bgFromLink">Pakai Link</button>
+        <button class="chip" id="bgFromFile">Upload dari Device</button>
+      </div>
+      <div style="text-align:right; margin-top:12px;">
+        <button class="chip" id="bgClose">Close</button>
+      </div>
+    </div>
+  </div>
+  <input id="bgFile" type="file" accept="image/*" style="display:none" />
+
+  <!-- Editor Foto -->
+  <button id="btnEditor" class="fab">Edit Foto</button>
+  <div id="editorModal" class="modal hidden" role="dialog" aria-hidden="true">
+    <div class="modal-card editor-card">
+      <h3>Edit Foto (Kuromi Frame)</h3>
+
+      <!-- template picker -->
+      <div class="template-picker">
+        <div class="tpl" data-template="border1">
+          <img src="assets/edit/border1.jpg" alt="Border 1">
+          <span>Border 1</span>
+        </div>
+        <div class="tpl" data-template="border2">
+          <img src="assets/edit/border2.jpg" alt="Border 2">
+          <span>Border 2</span>
+        </div>
+      </div>
+
+      <!-- slot controls -->
+      <div class="slots" id="slotControls">
+        <!-- diisi via JS sesuai template -->
+      </div>
+
+      <div class="editor-tools">
+        <button class="chip" id="autoFill">Auto-Fill (pilih banyak foto)</button>
+        <button class="chip" id="downloadEdit">Download</button>
+      </div>
+
+      <!-- kanvas hasil -->
+      <canvas id="editorCanvas" width="900" height="1600"></canvas>
+      <p class="hint">Kotak hitam = posisi foto. Tinggal pilih border → unggah foto setiap slot atau pakai Auto-Fill.</p>
+
+      <div style="text-align:right; margin-top:12px;">
+        <button class="chip" id="closeEditor">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- pickers -->
+  <input id="pickSongFile" type="file" accept="audio/mpeg" style="display:none" multiple />
+  <input id="slotFile" type="file" accept="image/*" style="display:none" multiple />
+
+  <script src="script.js"></script>
+</body>
+</html>
